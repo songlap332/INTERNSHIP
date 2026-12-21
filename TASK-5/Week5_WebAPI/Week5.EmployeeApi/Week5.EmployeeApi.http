@@ -1,0 +1,21 @@
+@host = http://localhost:5105
+
+GET {{host}}/api/employees
+
+###
+GET {{host}}/api/employees/1
+
+###
+POST {{host}}/api/employees
+Content-Type: application/json
+
+{ "name": "Sadia", "department": "Accounts", "salary": 48000 }
+
+###
+PUT {{host}}/api/employees/1
+Content-Type: application/json
+
+{ "name": "Rahim", "department": "IT", "salary": 60000 }
+
+###
+DELETE {{host}}/api/employees/2
