@@ -1,0 +1,36 @@
+<h1>{{ 'Employee List' }}</h1>
+
+<!-- Two-way binding -->
+<input type="text" placeholder="Search by name" [(ngModel)]="searchText">
+<p>Showing {{ filteredEmployees.length }} of {{ employees.length }}</p>
+
+<table *ngIf="filteredEmployees.length > 0; else noData">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th><th>Status</th><th></th></tr>
+  </thead>
+  <tbody>
+    <!-- Structural directive; [class.x] is property binding -->
+    <tr *ngFor="let emp of filteredEmployees" [class.inactive]="!emp.isActive">
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.department }}</td>
+      <td>{{ emp.salary | number }}</td>
+      <td [ngStyle]="{ color: emp.isActive ? 'green' : 'crimson' }">
+        {{ emp.isActive ? 'Active' : 'Inactive' }}
+      </td>
+      <!-- Event binding -->
+      <td><button (click)="select(emp)">View</button></td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noData>
+  <p>No employees found.</p>
+</ng-template>
+
+<div class="details" *ngIf="selected">
+  <h2>{{ selected.name }}</h2>
+  <p>Email: {{ selected.email }}</p>
+  <p>Department: {{ selected.department }}</p>
+  <button (click)="selected = null">Close</button>
+</div>
